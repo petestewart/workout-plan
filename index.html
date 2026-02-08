@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #1a1714;
+      --bg-warm: #211e19;
+      --bg-card: #2a2520;
+      --bg-card-hover: #322c26;
+      --surface: #3a332b;
+      --border: #4a4238;
+      --border-light: #5a5248;
+      --text: #e8e0d4;
+      --text-dim: #a89f93;
+      --text-muted: #7a7168;
+      --amber: #d4a04a;
+      --amber-bright: #e8b85a;
+      --amber-dim: #a07830;
+      --red-warm: #c45c4a;
+      --green-warm: #6a9a5a;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+    /* -- Hero -- */
+    .hero {
+      position: relative;
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(212,160,74,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 0.95;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.1s forwards;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    .hero-meta-item {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-meta-item strong {
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    /* -- Equipment -- */
+    .equipment {
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.25s forwards;
+    }
+
+    .equipment-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .equipment-items {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .equipment-item {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .equipment-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--amber-dim);
+      flex-shrink: 0;
+    }
+
+    /* -- Goals -- */
+    .goals {
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.3s forwards;
+    }
+
+    .goals-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .goals-items {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .goal-item {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .goal-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber-dim);
+      flex-shrink: 0;
+    }
+
+    /* -- Schedule -- */
+    .schedule-section {
+      padding: 3rem 2rem;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.4s forwards;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+    }
+
+    .schedule-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .schedule-header .section-title {
+      margin-bottom: 0;
+    }
+
+    .show-all-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: none;
+      border: 1px solid var(--amber-dim);
+      border-radius: 4px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .show-all-btn:hover {
+      background: rgba(212,160,74,0.1);
+      border-color: var(--amber);
+    }
+
+    .show-all-btn.active {
+      background: var(--amber);
+      color: var(--bg);
+      border-color: var(--amber);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .schedule-day {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.9rem 0.7rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.3s, background 0.2s;
+    }
+
+    .schedule-day:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-light);
+      background: var(--bg-card-hover);
+    }
+
+    .schedule-day.is-strength { border-left: 3px solid var(--amber); }
+    .schedule-day.is-bikram { border-left: 3px solid var(--red-warm); }
+    .schedule-day.is-rest {
+      border-left: 3px solid var(--border-light);
+      opacity: 0.6;
+    }
+
+    .schedule-day.is-rest:hover { opacity: 0.85; }
+
+    .schedule-day.is-active {
+      border-color: var(--amber) !important;
+      background: var(--bg-card-hover);
+      box-shadow: 0 0 0 1px var(--amber);
+      opacity: 1;
+    }
+
+    .day-number {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .day-type {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .schedule-day.is-strength .day-type { color: var(--amber); }
+    .schedule-day.is-bikram .day-type { color: var(--red-warm); }
+
+    /* -- Phase nav -- */
+    .phase-nav {
+      display: flex;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phase-nav-btn {
+      flex: 1;
+      padding: 1.1rem;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.3s, border-color 0.3s, background 0.3s;
+      text-align: center;
+    }
+
+    .phase-nav-btn:hover {
+      color: var(--text-dim);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .phase-nav-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--amber);
+    }
+
+    .phase-nav-btn .phase-weeks {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* -- Workout display area -- */
+    .workout-display {
+      padding: 0 2rem 4rem;
+    }
+
+    .phase-section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .phase-section.active { display: block; }
+
+    /* -- Prompt (no day selected) -- */
+    .day-prompt {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+
+    .day-prompt-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+
+    .day-prompt p {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* -- Non-strength day card -- */
+    .rest-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .rest-card-title {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .rest-card.is-bikram .rest-card-title { color: var(--red-warm); }
+    .rest-card.is-rest .rest-card-title { color: var(--text-muted); }
+
+    .rest-card-desc {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+    }
+
+    /* -- Workout cards -- */
+    .workouts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .workouts-grid.single-view {
+      grid-template-columns: 1fr;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .workout-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .workout-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    .workout-card-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .workout-letter {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .workout-card:nth-child(1) .workout-letter { color: var(--amber); }
+    .workout-card:nth-child(2) .workout-letter { color: var(--red-warm); }
+    .workout-card:nth-child(3) .workout-letter { color: var(--green-warm); }
+
+    .workouts-grid.single-view .workout-card .workout-letter.color-a { color: var(--amber); }
+    .workouts-grid.single-view .workout-card .workout-letter.color-b { color: var(--red-warm); }
+    .workouts-grid.single-view .workout-card .workout-letter.color-c { color: var(--green-warm); }
+
+    .workout-card-meta {
+      text-align: right;
+    }
+
+    .workout-phase {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .workout-focus {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .workout-card-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .exercise-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .exercise-group:last-child { margin-bottom: 0; }
+
+    .exercise-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exercise-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 0.4rem 0;
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      gap: 0.6rem;
+    }
+
+    .exercise-bullet {
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-light);
+      margin-top: 0.55rem;
+    }
+
+    .exercise-item .note {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .exercise-item {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0.4rem 0.5rem;
+      margin: 0 -0.5rem;
+      transition: background 0.15s;
+    }
+
+    .exercise-item:hover {
+      background: rgba(212,160,74,0.08);
+    }
+
+    .exercise-item:active {
+      background: rgba(212,160,74,0.14);
+    }
+
+    /* -- Modal -- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: modalIn 0.2s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-body p {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .modal-illustration {
+      margin-bottom: 1.25rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 6px;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-illustration svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+    }
+
+    .modal-steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+    }
+
+    .modal-steps li {
+      counter-increment: step;
+      padding: 0.4rem 0 0.4rem 2rem;
+      position: relative;
+      font-size: 1rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .modal-steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      width: 1.4rem;
+      height: 1.4rem;
+      background: var(--surface);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 1.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--amber);
+      top: 0.45rem;
+    }
+
+    .modal-tips {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-tip {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding: 0.25rem 0 0.25rem 1.5rem;
+      position: relative;
+    }
+
+    .modal-tip::before {
+      content: '\2192';
+      position: absolute;
+      left: 0;
+      color: var(--amber-dim);
+    }
+
+    .modal-placeholder {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* -- Why section -- */
+    .why-section {
+      padding: 3rem 2rem;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .why-item {
+      padding: 1.25rem;
+      border-left: 2px solid var(--amber-dim);
+      background: rgba(212,160,74,0.03);
+    }
+
+    .why-item p {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* -- Rules (bottom) -- */
+    .rules-section {
+      padding: 2.5rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-warm);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .rules-list li {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      padding-left: 1.5rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .rules-list li::before {
+      content: '\2014';
+      position: absolute;
+      left: 0;
+      color: var(--amber-dim);
+    }
+
+    /* -- Footer -- */
+    .footer {
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer p {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+    }
+
+    /* -- Animations -- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* -- Responsive -- */
+    @media (max-width: 768px) {
+      .hero { padding: 3rem 1.5rem 2rem; }
+      .hero-meta { gap: 1rem; }
+      .schedule-grid { grid-template-columns: repeat(4, 1fr); }
+      .schedule-section, .workout-display, .why-section, .rules-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .workouts-grid { grid-template-columns: 1fr; }
+      .phase-nav-btn { font-size: 1.15rem; padding: 0.9rem 0.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 3rem; }
+      .schedule-grid { grid-template-columns: repeat(4, 1fr); }
+      .goals-items { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <p class="hero-label">Compound Movement Program</p>
+    <h1>WORKOUT PLAN</h1>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>3</strong> strength days / week</div>
+      <div class="hero-meta-item"><strong>2</strong> Yoga sessions / week</div>
+      <div class="hero-meta-item"><strong>12</strong> week program</div>
+      <div class="hero-meta-item"><strong>3</strong> progressive phases</div>
+    </div>
+  </header>
+
+  <div class="equipment">
+    <div class="equipment-label">Equipment</div>
+    <div class="equipment-items">
+      <div class="equipment-item">Mikolo M4-2.0 Elite Smith Machine</div>
+      <div class="equipment-item">Dual Cable System</div>
+      <div class="equipment-item">Flat Bench</div>
+      <div class="equipment-item">Dumbbells</div>
+      <div class="equipment-item">Therapy Ball</div>
+      <div class="equipment-item">Foam Roller</div>
+    </div>
+  </div>
+
+  <div class="goals">
+    <div class="goals-label">Objectives</div>
+    <div class="goals-items">
+      <div class="goal-item">Core Strength (every exercise)</div>
+      <div class="goal-item">Fat Loss (compound movements)</div>
+      <div class="goal-item">Functional Strength</div>
+      <div class="goal-item">Back &amp; Neck Safety</div>
+    </div>
+  </div>
+
+  <nav class="phase-nav">
+    <button class="phase-nav-btn active" data-phase="1">
+      Phase 1
+      <span class="phase-weeks">Weeks 1-4 &mdash; Foundation &amp; compound patterns</span>
+    </button>
+    <button class="phase-nav-btn" data-phase="2">
+      Phase 2
+      <span class="phase-weeks">Weeks 5-8 &mdash; Load &amp; complexity</span>
+    </button>
+    <button class="phase-nav-btn" data-phase="3">
+      Phase 3
+      <span class="phase-weeks">Weeks 9-12 &mdash; Strength &amp; visible tone</span>
+    </button>
+  </nav>
+
+  <section class="schedule-section">
+    <div class="schedule-header">
+      <h2 class="section-title">WEEKLY SCHEDULE</h2>
+      <button class="show-all-btn" id="showAllBtn">Show Full Week</button>
+    </div>
+    <div class="schedule-grid">
+      <div class="schedule-day is-strength" data-workout="0" data-day-type="strength">
+        <div class="day-number">Day 1</div>
+        <div class="day-type">Strength A</div>
+      </div>
+      <div class="schedule-day is-bikram" data-day-type="bikram">
+        <div class="day-number">Day 2</div>
+        <div class="day-type">Yoga</div>
+      </div>
+      <div class="schedule-day is-strength" data-workout="1" data-day-type="strength">
+        <div class="day-number">Day 3</div>
+        <div class="day-type">Strength B</div>
+      </div>
+      <div class="schedule-day is-rest" data-day-type="rest">
+        <div class="day-number">Day 4</div>
+        <div class="day-type">Rest</div>
+      </div>
+      <div class="schedule-day is-strength" data-workout="2" data-day-type="strength">
+        <div class="day-number">Day 5</div>
+        <div class="day-type">Strength C</div>
+      </div>
+      <div class="schedule-day is-bikram" data-day-type="bikram">
+        <div class="day-number">Day 6</div>
+        <div class="day-type">Yoga</div>
+      </div>
+      <div class="schedule-day is-rest" data-day-type="rest">
+        <div class="day-number">Day 7</div>
+        <div class="day-type">Rest</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="workout-display" id="workoutDisplay">
+
+    <!-- ═══════════ PHASE 1 ═══════════ -->
+    <section class="phase-section active" data-phase="1">
+      <div class="workout-area">
+        <div class="day-prompt" id="dayPrompt1">
+          <div class="day-prompt-icon">&#8593;</div>
+          <p>Select a day above to see the workout</p>
+        </div>
+        <div class="workouts-grid" style="display:none;">
+
+          <!-- WORKOUT A — Lower Body & Push -->
+          <div class="workout-card" data-card="0">
+            <div class="workout-card-header">
+              <div class="workout-letter color-a">WORKOUT A</div>
+              <div class="workout-focus">Lower Body &amp; Push</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller warm-up</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Weighted dead bug <span class="note">&mdash; hold dumbbell</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball glute bridge march</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Smith machine squat <span class="note">&mdash; brace core every rep</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bulgarian split squat with dumbbells <span class="note">&mdash; rear foot on bench</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable squat to row <span class="note">&mdash; row at bottom, then stand</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bench step-up to knee drive</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Plank rollout <span class="note">&mdash; ball or foam roller</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable Pallof press with reverse lunge</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller cooldown</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WORKOUT B — Upper Body & Pull -->
+          <div class="workout-card" data-card="1">
+            <div class="workout-card-header">
+              <div class="workout-letter color-b">WORKOUT B</div>
+              <div class="workout-focus">Upper Body &amp; Pull</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bird dog on ball</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Plank dumbbell pull-through</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball stir-the-pot</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable chest press to lunge <span class="note">&mdash; press while lunging forward</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable lat pulldown <span class="note">&mdash; resist arching</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dumbbell reverse lunge to curl</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Spiderman push-up <span class="note">&mdash; bring knee to elbow each rep</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable woodchop</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Side plank</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Standing stretch sequence</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WORKOUT C — Full Body Power -->
+          <div class="workout-card" data-card="2">
+            <div class="workout-card-header">
+              <div class="workout-letter color-c">WORKOUT C</div>
+              <div class="workout-focus">Full Body Power</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dynamic warm-up circuit</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Weighted dead bug</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball glute bridge march</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dumbbell step-up to overhead press</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable reverse lunge to row</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball wall squat with dumbbell press</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball hamstring curl</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball Russian twist</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Suitcase carry</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller cooldown</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PHASE 2 ═══════════ -->
+    <section class="phase-section" data-phase="2">
+      <div class="workout-area">
+        <div class="day-prompt" id="dayPrompt2">
+          <div class="day-prompt-icon">&#8593;</div>
+          <p>Select a day above to see the workout</p>
+        </div>
+        <div class="workouts-grid" style="display:none;">
+
+          <!-- WORKOUT A — Lower Body & Push -->
+          <div class="workout-card" data-card="0">
+            <div class="workout-card-header">
+              <div class="workout-letter color-a">WORKOUT A</div>
+              <div class="workout-focus">Lower Body &amp; Push</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller warm-up</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Weighted dead bug <span class="note">&mdash; slow tempo</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball glute bridge march <span class="note">&mdash; longer hold</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Smith machine squat <span class="note">&mdash; deeper, heavier</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bulgarian split squat with dumbbells <span class="note">&mdash; pause at bottom</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable squat to press <span class="note">&mdash; squat + overhead press</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bench step-up to overhead press</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball pike</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable Pallof press with reverse lunge <span class="note">&mdash; with pause</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller cooldown</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WORKOUT B — Upper Body & Pull -->
+          <div class="workout-card" data-card="1">
+            <div class="workout-card-header">
+              <div class="workout-letter color-b">WORKOUT B</div>
+              <div class="workout-focus">Upper Body &amp; Pull</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bird dog on ball <span class="note">&mdash; 3s hold</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Plank dumbbell pull-through <span class="note">&mdash; slow tempo</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball stir-the-pot <span class="note">&mdash; wider circles</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable chest press to lunge <span class="note">&mdash; heavier</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable lat pulldown <span class="note">&mdash; heavier</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dumbbell reverse lunge to curl to press</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Decline Spiderman push-up <span class="note">&mdash; feet on bench</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable woodchop <span class="note">&mdash; heavier</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Side plank on ball</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Standing stretch sequence</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WORKOUT C — Full Body Power -->
+          <div class="workout-card" data-card="2">
+            <div class="workout-card-header">
+              <div class="workout-letter color-c">WORKOUT C</div>
+              <div class="workout-focus">Full Body Power</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dynamic warm-up circuit</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Weighted dead bug <span class="note">&mdash; slow tempo</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball stir-the-pot</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dumbbell thruster <span class="note">&mdash; squat to press</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable reverse lunge to row <span class="note">&mdash; moderate load</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Smith machine hip thrust <span class="note">&mdash; on bench</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball hamstring curl <span class="note">&mdash; single leg</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball jackknife</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Suitcase carry <span class="note">&mdash; heavier</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller cooldown</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PHASE 3 ═══════════ -->
+    <section class="phase-section" data-phase="3">
+      <div class="workout-area">
+        <div class="day-prompt" id="dayPrompt3">
+          <div class="day-prompt-icon">&#8593;</div>
+          <p>Select a day above to see the workout</p>
+        </div>
+        <div class="workouts-grid" style="display:none;">
+
+          <!-- WORKOUT A — Lower Body & Push -->
+          <div class="workout-card" data-card="0">
+            <div class="workout-card-header">
+              <div class="workout-letter color-a">WORKOUT A</div>
+              <div class="workout-focus">Lower Body &amp; Push</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller warm-up</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Weighted dead bug <span class="note">&mdash; heavy, slow eccentric</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball glute bridge march <span class="note">&mdash; dumbbell on hips</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Smith machine squat <span class="note">&mdash; heavy, controlled</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bulgarian split squat with dumbbells <span class="note">&mdash; heavy, tempo 3-1-1</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable squat to press <span class="note">&mdash; heavier</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bench step-up to overhead press <span class="note">&mdash; heavier</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball pike <span class="note">&mdash; with push-up at bottom</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable Pallof press with reverse lunge <span class="note">&mdash; heavy</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller cooldown</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WORKOUT B — Upper Body & Pull -->
+          <div class="workout-card" data-card="1">
+            <div class="workout-card-header">
+              <div class="workout-letter color-b">WORKOUT B</div>
+              <div class="workout-focus">Upper Body &amp; Pull</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Bird dog on ball <span class="note">&mdash; with dumbbell</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Plank dumbbell pull-through <span class="note">&mdash; heavy, with pause</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball stir-the-pot <span class="note">&mdash; small circles, longer hold</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable chest press to lunge <span class="note">&mdash; heavy</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable lat pulldown <span class="note">&mdash; heavy</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dumbbell reverse lunge to curl to press <span class="note">&mdash; heavier</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Decline Spiderman push-up <span class="note">&mdash; slow tempo</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable woodchop <span class="note">&mdash; heavy, explosive</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Side plank on ball <span class="note">&mdash; with leg lift</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Standing stretch sequence</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WORKOUT C — Full Body Power -->
+          <div class="workout-card" data-card="2">
+            <div class="workout-card-header">
+              <div class="workout-letter color-c">WORKOUT C</div>
+              <div class="workout-focus">Full Body Power</div>
+            </div>
+            <div class="workout-card-body">
+              <div class="exercise-group">
+                <div class="exercise-group-label">Warm Up</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dynamic warm-up circuit</div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Activate</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Weighted dead bug <span class="note">&mdash; heavy, slow eccentric</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball stir-the-pot <span class="note">&mdash; with pause</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Compound Strength</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Dumbbell thruster <span class="note">&mdash; heavy</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Cable reverse lunge to row <span class="note">&mdash; heavy</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Smith machine hip thrust <span class="note">&mdash; heavy, pause at top</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball hamstring curl <span class="note">&mdash; single leg, slow eccentric</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Core Finisher</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Ball jackknife <span class="note">&mdash; with push-up</span></div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Suitcase carry <span class="note">&mdash; heavy, longer distance</span></div>
+              </div>
+              <div class="exercise-group">
+                <div class="exercise-group-label">Cooldown</div>
+                <div class="exercise-item"><span class="exercise-bullet"></span>Foam roller cooldown</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="why-section">
+    <h2 class="section-title">WHY THIS WORKS</h2>
+    <div class="why-grid">
+      <div class="why-item"><p>Every exercise engages your core through bracing, anti-rotation, or instability. No wasted reps.</p></div>
+      <div class="why-item"><p>Compound movements burn more calories and build functional, real-world strength in less time.</p></div>
+      <div class="why-item"><p>The therapy ball adds instability, forcing deeper stabilizer recruitment in core and hips.</p></div>
+      <div class="why-item"><p>The Smith machine provides guided safety for heavy lower body lifts without a spotter.</p></div>
+      <div class="why-item"><p>Unilateral work (split squats, step-ups) corrects imbalances and strengthens each side independently.</p></div>
+      <div class="why-item"><p>Progressive overload across 3 phases ensures continuous adaptation without plateaus.</p></div>
+    </div>
+  </section>
+
+  <section class="rules-section">
+    <h2 class="section-title">GENERAL RULES</h2>
+    <ul class="rules-list">
+      <li>Brace your core before every single rep of every exercise</li>
+      <li>Use slow, controlled reps &mdash; tempo matters more than weight</li>
+      <li>Keep neck neutral at all times</li>
+      <li>Stop each set with 1-2 reps in reserve</li>
+      <li>Do not train to failure</li>
+      <li>If neck or back feels irritated, reduce load immediately</li>
+      <li>Keep the therapy ball firmly inflated</li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    <p>12 WEEK COMPOUND MOVEMENT PROGRAM</p>
+  </footer>
+
+  <!-- Exercise Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="exercises.js"></script>
+  <script>
+    const phaseButtons = document.querySelectorAll('.phase-nav-btn');
+    const phaseSections = document.querySelectorAll('.phase-section');
+    const scheduleDays = document.querySelectorAll('.schedule-day');
+    const showAllBtn = document.getElementById('showAllBtn');
+
+    let currentView = null;
+    let showingAll = false;
+
+    function updateView() {
+      phaseSections.forEach(section => {
+        const prompt = section.querySelector('.day-prompt');
+        const grid = section.querySelector('.workouts-grid');
+        const cards = section.querySelectorAll('.workout-card');
+        const restCard = section.querySelector('.rest-card-dynamic');
+
+        if (restCard) restCard.remove();
+
+        if (showingAll) {
+          prompt.style.display = 'none';
+          grid.style.display = '';
+          grid.classList.remove('single-view');
+          cards.forEach(c => c.style.display = '');
+        } else if (currentView === null) {
+          prompt.style.display = '';
+          grid.style.display = 'none';
+        } else if (currentView.type === 'strength') {
+          prompt.style.display = 'none';
+          grid.style.display = '';
+          grid.classList.add('single-view');
+          cards.forEach(c => {
+            c.style.display = c.dataset.card === String(currentView.workout) ? '' : 'none';
+          });
+        } else {
+          prompt.style.display = 'none';
+          grid.style.display = 'none';
+          const workoutArea = section.querySelector('.workout-area');
+          const div = document.createElement('div');
+          div.className = 'rest-card rest-card-dynamic is-' + currentView.type;
+          if (currentView.type === 'bikram') {
+            div.innerHTML = '<div class="rest-card-title">YOGA</div><div class="rest-card-desc">60 to 90 minute heated session</div>';
+          } else {
+            div.innerHTML = '<div class="rest-card-title">REST DAY</div><div class="rest-card-desc">Rest or light walking</div>';
+          }
+          workoutArea.appendChild(div);
+        }
+      });
+    }
+
+    scheduleDays.forEach(day => {
+      day.addEventListener('click', () => {
+        showingAll = false;
+        showAllBtn.classList.remove('active');
+        scheduleDays.forEach(d => d.classList.remove('is-active'));
+        day.classList.add('is-active');
+
+        const dayType = day.dataset.dayType;
+        if (dayType === 'strength') {
+          currentView = { type: 'strength', workout: parseInt(day.dataset.workout) };
+        } else {
+          currentView = { type: dayType };
+        }
+        updateView();
+
+        setTimeout(() => {
+          document.querySelector('.phase-section.active .workout-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      });
+    });
+
+    showAllBtn.addEventListener('click', () => {
+      showingAll = !showingAll;
+      showAllBtn.classList.toggle('active', showingAll);
+      if (showingAll) {
+        scheduleDays.forEach(d => d.classList.remove('is-active'));
+        currentView = null;
+      }
+      updateView();
+
+      if (showingAll) {
+        setTimeout(() => {
+          document.querySelector('.phase-section.active .workout-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      }
+    });
+
+    phaseButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const phase = btn.dataset.phase;
+        phaseButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        phaseSections.forEach(s => {
+          s.classList.toggle('active', s.dataset.phase === phase);
+        });
+        updateView();
+      });
+    });
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    function openModal(name) {
+      modalTitle.textContent = name;
+      const data = typeof EXERCISES !== 'undefined' && EXERCISES[name];
+      if (data) {
+        let html = '';
+        if (data.illustration) {
+          html += '<div class="modal-illustration">' + data.illustration + '</div>';
+        }
+        html += '<ol class="modal-steps">';
+        data.steps.forEach(s => { html += '<li>' + s + '</li>'; });
+        html += '</ol>';
+        if (data.tips && data.tips.length) {
+          html += '<div class="modal-tips">';
+          data.tips.forEach(t => { html += '<div class="modal-tip">' + t + '</div>'; });
+          html += '</div>';
+        }
+        modalBody.innerHTML = html;
+      } else {
+        modalBody.innerHTML = '<p class="modal-placeholder">Details coming soon</p>';
+      }
+      modalOverlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', (e) => {
+      const item = e.target.closest('.exercise-item');
+      if (!item) return;
+      const clone = item.cloneNode(true);
+      const note = clone.querySelector('.note');
+      const bullet = clone.querySelector('.exercise-bullet');
+      if (note) note.remove();
+      if (bullet) bullet.remove();
+      const name = clone.textContent.trim();
+      if (name) openModal(name);
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.querySelectorAll('.phase-section').forEach(section => {
+      const phase = section.dataset.phase;
+      section.querySelectorAll('.workout-card-header').forEach(header => {
+        const focus = header.querySelector('.workout-focus');
+        const meta = document.createElement('div');
+        meta.className = 'workout-card-meta';
+        const phaseLabel = document.createElement('div');
+        phaseLabel.className = 'workout-phase';
+        phaseLabel.textContent = 'Phase ' + phase;
+        meta.appendChild(phaseLabel);
+        meta.appendChild(focus);
+        header.appendChild(meta);
+      });
+    });
+  </script>
+</body>
+</html>
