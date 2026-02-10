@@ -752,7 +752,7 @@
     }
 
     .rules-list li::before {
-      content: '\2014';
+      content: '\2022';
       position: absolute;
       left: 0;
       color: var(--amber-dim);
@@ -1245,16 +1245,16 @@
 
   </div>
 
-  <section class="why-section">
+  <section class="rules-section">
     <h2 class="section-title">WHY THIS WORKS</h2>
-    <div class="why-grid">
-      <div class="why-item"><p>Every exercise engages your core through bracing, anti-rotation, or instability. No wasted reps.</p></div>
-      <div class="why-item"><p>Compound movements burn more calories and build functional, real-world strength in less time.</p></div>
-      <div class="why-item"><p>The therapy ball adds instability, forcing deeper stabilizer recruitment in core and hips.</p></div>
-      <div class="why-item"><p>The Smith machine provides guided safety for heavy lower body lifts without a spotter.</p></div>
-      <div class="why-item"><p>Unilateral work (split squats, step-ups) corrects imbalances and strengthens each side independently.</p></div>
-      <div class="why-item"><p>Progressive overload across 3 phases ensures continuous adaptation without plateaus.</p></div>
-    </div>
+    <ul class="rules-list">
+      <li>Every exercise engages your core through bracing, anti-rotation, or instability. No wasted reps.</li>
+      <li>Compound movements burn more calories and build functional, real-world strength in less time.</li>
+      <li>The therapy ball adds instability, forcing deeper stabilizer recruitment in core and hips.</li>
+      <li>The Smith machine provides guided safety for heavy lower body lifts without a spotter.</li>
+      <li>Unilateral work (split squats, step-ups) corrects imbalances and strengthens each side independently.</li>
+      <li>Progressive overload across 3 phases ensures continuous adaptation without plateaus.</li>
+    </ul>
   </section>
 
   <section class="rules-section">
@@ -1396,8 +1396,8 @@
       const data = typeof EXERCISES !== 'undefined' && EXERCISES[name];
       if (data) {
         let html = '';
-        if (data.illustration) {
-          html += '<div class="modal-illustration">' + data.illustration + '</div>';
+        if (data.youtube) {
+          html += '<div class="modal-illustration"><iframe src="https://www.youtube.com/embed/' + data.youtube + '?autoplay=1&mute=1&loop=1&playlist=' + data.youtube.split('&')[0] + '" style="width:100%;aspect-ratio:16/9;border-radius:6px;border:none;" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>';
         }
         html += '<ol class="modal-steps">';
         data.steps.forEach(s => { html += '<li>' + s + '</li>'; });

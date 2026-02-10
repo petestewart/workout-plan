@@ -14,16 +14,14 @@
  *     tips: [
  *       'Optional coaching cue or safety note',
  *     ],
- *     illustration: `<svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
- *       <!-- SVG paths here -->
- *     </svg>`,
+ *     youtube: 'VIDEO_ID',
  *   },
  *
  * RULES:
  *   - Key must exactly match the exercise text shown on the page (case-sensitive)
  *   - steps: required, array of strings, each one short imperative sentence
  *   - tips: optional, array of safety cues or form reminders
- *   - illustration: optional, inline SVG string
+ *   - youtube: optional, YouTube video ID for embedded demo
  *   - If no entry exists for an exercise, the modal shows a placeholder
  */
 
@@ -93,6 +91,7 @@ const EXERCISES = {
       'Spend extra time on any tight spots \u2014 pause and breathe into them',
       'Keep movements slow and controlled, not fast',
     ],
+    youtube: 'Jl-9x8DKmkQ',
   },
 
   'Dynamic warm-up circuit': {
@@ -107,6 +106,7 @@ const EXERCISES = {
       'The goal is to raise body temperature and loosen joints, not fatigue',
       'Spend about 5 minutes total',
     ],
+    youtube: 'GCzecFateXc',
   },
 
   'Foam roller cooldown': {
@@ -120,6 +120,7 @@ const EXERCISES = {
       'Keep the rolling slow and deliberate \u2014 this is recovery, not punishment',
       'Total cooldown should be 5-10 minutes',
     ],
+    youtube: 'zUu0zs9WeSg',
   },
 
   'Standing stretch sequence': {
@@ -133,6 +134,7 @@ const EXERCISES = {
       'Breathe deeply and do not force any stretch',
       'Hold each position steady \u2014 no bouncing',
     ],
+    youtube: 'XewzQ9MRDh8',
   },
 
   // ──────────────────────────────────────────────
@@ -150,19 +152,7 @@ const EXERCISES = {
       'Press your lower back flat into the floor throughout',
       'Move slowly \u2014 3 seconds out, 3 seconds back',
     ],
-    illustration: `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="95" x2="220" y2="95" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="60" cy="80" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="70" y1="80" x2="130" y2="82" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="80" y1="80" x2="75" y2="45" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="95" y1="78" x2="100" y2="50" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="130" y1="82" x2="145" y2="60" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="145" y1="60" x2="155" y2="78" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="130" y1="84" x2="175" y2="88" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M75 48 L72 38" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrDB)"/>
-      <path d="M172 88 L185 90" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrDB)"/>
-      <defs><marker id="arrDB" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'eEhoSeBFoBk',
   },
 
   'Ball dead bug': {
@@ -176,19 +166,7 @@ const EXERCISES = {
       'The ball creates feedback \u2014 if you lose pressure, your core disengaged',
       'Keep your lower back glued to the floor',
     ],
-    illustration: `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="95" x2="220" y2="95" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="60" cy="80" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="70" y1="80" x2="130" y2="82" stroke="#e8e0d4" stroke-width="2.5"/>
-      <circle cx="110" cy="62" r="12" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <line x1="80" y1="78" x2="100" y2="65" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="95" y1="78" x2="90" y2="45" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="130" y1="82" x2="120" y2="68" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="130" y1="84" x2="175" y2="88" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M90 48 L87 38" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBDB)"/>
-      <path d="M172 88 L185 90" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBDB)"/>
-      <defs><marker id="arrBDB" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'VBpNAHGRAFQ',
   },
 
   'Ball glute bridge march': {
@@ -202,18 +180,7 @@ const EXERCISES = {
       'The ball will wobble \u2014 that is the point, your core must stabilize',
       'Keep hips level and high throughout the march',
     ],
-    illustration: `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="100" x2="220" y2="100" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="50" cy="88" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="59" y1="86" x2="85" y2="82" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="85" y1="82" x2="125" y2="58" stroke="#e8e0d4" stroke-width="2.5"/>
-      <circle cx="170" cy="85" r="16" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <line x1="125" y1="58" x2="157" y2="75" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="125" y1="60" x2="140" y2="42" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M138 45 L142 35" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBGM)"/>
-      <line x1="70" y1="85" x2="65" y2="98" stroke="#a89f93" stroke-width="1.5"/>
-      <defs><marker id="arrBGM" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: '_zcNYPRfqSo',
   },
 
   'Bird dog on ball': {
@@ -227,19 +194,7 @@ const EXERCISES = {
       'The ball makes this much harder \u2014 start with small ranges of motion',
       'If you wobble, narrow your focus to core tension',
     ],
-    illustration: `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="105" x2="220" y2="105" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="85" cy="65" r="18" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <circle cx="90" cy="38" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="98" y1="42" x2="155" y2="48" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="95" y1="44" x2="88" y2="52" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="145" y1="48" x2="140" y2="105" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="98" y1="40" x2="55" y2="34" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="155" y1="48" x2="200" y2="44" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M58 34 L45 31" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBDOB)"/>
-      <path d="M197 44 L210 42" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBDOB)"/>
-      <defs><marker id="arrBDOB" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'ueu0PsYSbiQ',
   },
 
   'Weighted dead bug': {
@@ -254,20 +209,7 @@ const EXERCISES = {
       'Start light \u2014 even 5 lb dumbbells make this significantly harder',
       'Press your lower back into the floor throughout',
     ],
-    illustration: `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="95" x2="220" y2="95" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="60" cy="80" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="70" y1="80" x2="130" y2="82" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="80" y1="80" x2="75" y2="45" stroke="#e8e0d4" stroke-width="2"/>
-      <rect x="72" y="38" width="6" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <line x1="95" y1="78" x2="100" y2="50" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="130" y1="82" x2="145" y2="60" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="145" y1="60" x2="155" y2="78" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="130" y1="84" x2="175" y2="88" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M75 48 L72 38" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrWDB)"/>
-      <path d="M172 88 L185 90" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrWDB)"/>
-      <defs><marker id="arrWDB" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'CPm1FtiVvaU',
   },
 
   'Plank dumbbell pull-through': {
@@ -282,17 +224,7 @@ const EXERCISES = {
       'Widen your feet for more stability if needed',
       'Use a moderate weight \u2014 too heavy and form breaks down',
     ],
-    illustration: `<svg viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="100" x2="220" y2="100" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="65" cy="38" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="72" y1="45" x2="75" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="75" y1="55" x2="180" y2="62" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="180" y1="62" x2="200" y2="100" stroke="#e8e0d4" stroke-width="2"/>
-      <rect x="108" y="78" width="8" height="12" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <line x1="75" y1="58" x2="108" y2="82" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M100 80 L115 80" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrPDP)"/>
-      <defs><marker id="arrPDP" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'iXtAv61NEIo',
   },
 
   'Ball stir-the-pot': {
@@ -306,17 +238,7 @@ const EXERCISES = {
       'Keep your hips from sagging or piking \u2014 stay in a straight line',
       'Smaller circles = more control, bigger circles = harder',
     ],
-    illustration: `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="105" x2="220" y2="105" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="80" cy="72" r="20" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <circle cx="75" cy="45" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="80" y1="52" x2="78" y2="58" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="78" y1="58" x2="165" y2="68" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="165" y1="68" x2="195" y2="105" stroke="#e8e0d4" stroke-width="2"/>
-      <ellipse cx="80" cy="60" rx="8" ry="6" stroke="#d4a04a" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
-      <path d="M88 58 L91 55" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrSTP)"/>
-      <defs><marker id="arrSTP" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: '3h8_DwH061Q',
   },
 
   // ──────────────────────────────────────────────
@@ -335,22 +257,7 @@ const EXERCISES = {
       'Exhale on the way up, inhale on the way down',
       'Keep your chest tall and avoid rounding your back',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="55" y="5" width="6" height="130" rx="1" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="179" y="5" width="6" height="130" rx="1" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="55" y1="50" x2="185" y2="50" stroke="#a89f93" stroke-width="3"/>
-      <circle cx="120" cy="38" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="120" y1="48" x2="118" y2="85" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="118" y1="85" x2="100" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="118" y1="85" x2="136" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="100" y1="110" x2="98" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="136" y1="110" x2="138" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="116" y1="55" x2="100" y2="50" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="124" y1="55" x2="140" y2="50" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M150 82 L150 65" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrSMS)"/>
-      <defs><marker id="arrSMS" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'BtfMX4WqUBo',
   },
 
   'Bulgarian split squat with dumbbells': {
@@ -366,22 +273,7 @@ const EXERCISES = {
       'Your torso stays upright \u2014 core does the stabilizing work',
       'If balance is tough, start with bodyweight only',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="150" y="105" width="55" height="12" rx="3" fill="#3a332b" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="105" cy="30" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="105" y1="40" x2="105" y2="80" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="105" y1="80" x2="85" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="85" y1="110" x2="82" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="105" y1="80" x2="135" y2="100" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="135" y1="100" x2="160" y2="105" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="100" y1="48" x2="88" y2="82" stroke="#e8e0d4" stroke-width="1.5"/>
-      <rect x="84" y="80" width="7" height="12" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <line x1="110" y1="48" x2="122" y2="82" stroke="#e8e0d4" stroke-width="1.5"/>
-      <rect x="119" y="80" width="7" height="12" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <path d="M70 78 L70 95" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBSS)"/>
-      <defs><marker id="arrBSS" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'uqI3GVwfToU',
   },
 
   'Cable squat to row': {
@@ -396,22 +288,7 @@ const EXERCISES = {
       'Rowing at the bottom of the squat demands serious core bracing under load',
       'Keep your chest tall during the row \u2014 do not round forward',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="15" y="10" width="12" height="125" rx="2" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="27" y1="120" x2="90" y2="80" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="110" cy="48" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="110" y1="58" x2="108" y2="88" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="108" y1="88" x2="90" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="108" y1="88" x2="126" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="90" y1="110" x2="88" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="126" y1="110" x2="128" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="108" y1="65" x2="90" y2="80" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="108" y1="65" x2="90" y2="62" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M95 62 L105 62" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCSR)"/>
-      <path d="M128 85 L128 68" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCSR)"/>
-      <defs><marker id="arrCSR" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'WNmE5PqDze4',
   },
 
   'Cable squat to press': {
@@ -425,24 +302,7 @@ const EXERCISES = {
       'This is a full-body compound \u2014 legs, shoulders, and core all work',
       'The press should be powered by your leg drive, not just your arms',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="15" y="10" width="12" height="125" rx="2" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="27" y1="115" x2="95" y2="55" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="110" cy="48" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="110" y1="58" x2="108" y2="88" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="108" y1="88" x2="90" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="108" y1="88" x2="126" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="90" y1="110" x2="88" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="126" y1="110" x2="128" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="106" y1="60" x2="95" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="114" y1="60" x2="125" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="95" y1="55" x2="98" y2="25" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="125" y1="55" x2="122" y2="25" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M98 32 L98 20" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCSP2)"/>
-      <path d="M122 32 L122 20" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCSP2)"/>
-      <defs><marker id="arrCSP2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'WOSdJzdrSEM',
   },
 
   'Bench step-up to knee drive': {
@@ -456,19 +316,7 @@ const EXERCISES = {
       'The knee drive at the top fires your hip flexors and demands core stability',
       'Do not push off the back foot \u2014 all the work comes from the front leg',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="80" y="105" width="55" height="15" rx="3" fill="#3a332b" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="115" cy="28" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="115" y1="38" x2="115" y2="75" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="115" y1="75" x2="108" y2="105" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="75" x2="130" y2="55" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="108" y1="105" x2="105" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="110" y1="48" x2="98" y2="72" stroke="#e8e0d4" stroke-width="1.5"/>
-      <line x1="120" y1="48" x2="132" y2="72" stroke="#e8e0d4" stroke-width="1.5"/>
-      <path d="M132 58 L135 48" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBSK)"/>
-      <defs><marker id="arrBSK" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'fe4JN3BrlsY',
   },
 
   'Bench step-up to overhead press': {
@@ -482,6 +330,7 @@ const EXERCISES = {
       'This combines unilateral leg strength with an overhead press \u2014 total body',
       'Brace your core before pressing to protect your lower back',
     ],
+    youtube: 'AfUBZg7_lDQ',
   },
 
   'Dumbbell step-up to overhead press': {
@@ -495,22 +344,7 @@ const EXERCISES = {
       'Every rep demands single-leg balance, core bracing, and overhead strength',
       'Keep your ribs down when pressing \u2014 do not flare your lower back',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="80" y="105" width="55" height="15" rx="3" fill="#3a332b" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="115" cy="22" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="115" y1="32" x2="115" y2="72" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="115" y1="72" x2="108" y2="105" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="108" y1="105" x2="105" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="72" x2="130" y2="115" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="108" y1="40" x2="95" y2="12" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="122" y1="40" x2="135" y2="12" stroke="#e8e0d4" stroke-width="2"/>
-      <rect x="91" y="6" width="8" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <rect x="131" y="6" width="8" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <path d="M95 18 L95 8" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrDSP)"/>
-      <path d="M135 18 L135 8" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrDSP)"/>
-      <defs><marker id="arrDSP" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: '6lkDCqFKBjs',
   },
 
   'Dumbbell thruster': {
@@ -524,29 +358,7 @@ const EXERCISES = {
       'This is the king of compound movements \u2014 legs drive the press',
       'Keep elbows high during the squat so the dumbbells stay at your shoulders',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="85" cy="48" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="85" y1="58" x2="83" y2="88" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="83" y1="88" x2="68" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="83" y1="88" x2="98" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="68" y1="110" x2="66" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="98" y1="110" x2="100" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="80" y1="60" x2="72" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="90" y1="60" x2="98" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <rect x="68" y="50" width="7" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <rect x="95" y="50" width="7" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <path d="M120 70 L145 70" stroke="#a89f93" stroke-width="2" marker-end="url(#arrDT)"/>
-      <circle cx="170" cy="25" r="10" stroke="#d4a04a" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="170" y1="35" x2="170" y2="85" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="170" y1="85" x2="160" y2="135" stroke="#a89f93" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <line x1="170" y1="85" x2="180" y2="135" stroke="#a89f93" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <line x1="165" y1="40" x2="157" y2="12" stroke="#a89f93" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <line x1="175" y1="40" x2="183" y2="12" stroke="#a89f93" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <rect x="153" y="6" width="7" height="10" rx="2" stroke="#a89f93" stroke-width="1" fill="none" stroke-dasharray="3 2"/>
-      <rect x="180" y="6" width="7" height="10" rx="2" stroke="#a89f93" stroke-width="1" fill="none" stroke-dasharray="3 2"/>
-      <defs><marker id="arrDT" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#a89f93"/></marker></defs>
-    </svg>`,
+    youtube: 'JQnNas11CQo',
   },
 
   'Smith machine hip thrust': {
@@ -561,20 +373,7 @@ const EXERCISES = {
       'Your chin should tuck slightly at the top \u2014 look at your knees, not the ceiling',
       'The Smith bar path keeps you locked in \u2014 focus entirely on the glute squeeze',
     ],
-    illustration: `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="105" x2="220" y2="105" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="40" y="60" width="50" height="12" rx="3" fill="#3a332b" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="30" y="5" width="6" height="100" rx="1" stroke="#4a4238" stroke-width="1"/>
-      <rect x="185" y="5" width="6" height="100" rx="1" stroke="#4a4238" stroke-width="1"/>
-      <circle cx="72" cy="52" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="78" y1="58" x2="90" y2="62" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="90" y1="62" x2="135" y2="48" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="30" y1="55" x2="191" y2="55" stroke="#a89f93" stroke-width="3"/>
-      <line x1="135" y1="48" x2="155" y2="80" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="155" y1="80" x2="155" y2="105" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M115 52 L115 38" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrHT)"/>
-      <defs><marker id="arrHT" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'Nbbyv-nngVc',
   },
 
   'Cable reverse lunge to row': {
@@ -588,21 +387,7 @@ const EXERCISES = {
       'The lunge-to-row forces your core to resist rotation under load',
       'Stand tall between reps \u2014 reset your brace each time',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="15" y="10" width="12" height="125" rx="2" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="27" y1="65" x2="100" y2="65" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="115" cy="30" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="115" y1="40" x2="115" y2="78" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="112" y1="55" x2="100" y2="65" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="78" x2="100" y2="108" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="100" y1="108" x2="98" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="78" x2="145" y2="115" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="145" y1="115" x2="150" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M105 65 L112 60" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCLR)"/>
-      <path d="M142 80 L152 95" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCLR)"/>
-      <defs><marker id="arrCLR" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'TYRvj6U_ZWM',
   },
 
   'Ball wall squat with dumbbell press': {
@@ -617,23 +402,7 @@ const EXERCISES = {
       'The ball supports your back while you build squat-to-press coordination',
       'Keep your core tight throughout \u2014 the wall helps but does not do the work',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="190" y1="5" x2="190" y2="135" stroke="#4a4238" stroke-width="2"/>
-      <circle cx="172" cy="78" r="16" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <circle cx="145" cy="48" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="145" y1="58" x2="158" y2="85" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="158" y1="85" x2="138" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="138" y1="110" x2="135" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="158" y1="85" x2="165" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="165" y1="110" x2="168" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="140" y1="60" x2="125" y2="35" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="150" y1="60" x2="165" y2="35" stroke="#e8e0d4" stroke-width="2"/>
-      <rect x="121" y="28" width="7" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <rect x="162" y="28" width="7" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <path d="M125 35 L125 22" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBWS)"/>
-      <defs><marker id="arrBWS" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'sEi4Db2RlBs',
   },
 
   // ──────────────────────────────────────────────
@@ -651,21 +420,7 @@ const EXERCISES = {
       'The lunge-to-press makes this a full-body compound \u2014 chest, legs, and core all fire together',
       'Keep your core braced to resist the cable pulling you backward during the lunge',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="15" y="10" width="12" height="125" rx="2" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="27" y1="60" x2="90" y2="65" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="105" cy="32" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="105" y1="42" x2="105" y2="82" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="102" y1="60" x2="155" y2="58" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="105" y1="82" x2="80" y2="115" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="80" y1="115" x2="75" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="105" y1="82" x2="135" y2="115" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="135" y1="115" x2="138" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M130 58 L150 58" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCCPL)"/>
-      <path d="M128 95 L140 108" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCCPL)"/>
-      <defs><marker id="arrCCPL" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'wu9FLv0LS8Y',
   },
 
   'Cable chest press': {
@@ -679,19 +434,7 @@ const EXERCISES = {
       'The split stance forces your core to resist rotation \u2014 feel that anti-rotation',
       'Switch which foot is forward each set for balance',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="15" y="10" width="12" height="125" rx="2" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="27" y1="60" x2="90" y2="65" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="105" cy="32" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="105" y1="42" x2="105" y2="92" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="102" y1="60" x2="90" y2="65" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="102" y1="60" x2="155" y2="60" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="105" y1="92" x2="90" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="105" y1="92" x2="120" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M120 60 L148 60" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCCP)"/>
-      <defs><marker id="arrCCP" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'n4CEULDvATA',
   },
 
   'Cable lat pulldown': {
@@ -705,21 +448,7 @@ const EXERCISES = {
       'Engage your core to resist arching \u2014 your abs work to stabilize your spine',
       'Think about driving your elbows down into your pockets',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="130" x2="220" y2="130" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="80" y1="15" x2="160" y2="15" stroke="#4a4238" stroke-width="2"/>
-      <line x1="120" y1="5" x2="120" y2="15" stroke="#4a4238" stroke-width="2"/>
-      <line x1="120" y1="15" x2="120" y2="35" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <line x1="85" y1="55" x2="155" y2="55" stroke="#a89f93" stroke-width="2"/>
-      <circle cx="120" cy="48" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="120" y1="58" x2="120" y2="105" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="115" y1="65" x2="88" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="125" y1="65" x2="152" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="120" y1="105" x2="105" y2="130" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="120" y1="105" x2="135" y2="130" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M120 38 L120 50" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCLP)"/>
-      <defs><marker id="arrCLP" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'iKrKgWR9wbY',
   },
 
   'Dumbbell reverse lunge to curl': {
@@ -733,22 +462,7 @@ const EXERCISES = {
       'The lunge-to-curl demands core stability to prevent swaying',
       'Control the curl \u2014 do not swing the dumbbells',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="100" cy="28" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="100" y1="38" x2="100" y2="78" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="100" y1="78" x2="85" y2="108" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="85" y1="108" x2="82" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="100" y1="78" x2="130" y2="115" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="130" y1="115" x2="135" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="96" y1="50" x2="88" y2="42" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="104" y1="50" x2="112" y2="42" stroke="#e8e0d4" stroke-width="2"/>
-      <rect x="84" y="36" width="7" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <rect x="109" y="36" width="7" height="10" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <path d="M88 45 L90 38" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrDLC)"/>
-      <path d="M127 118 L138 125" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrDLC)"/>
-      <defs><marker id="arrDLC" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'HLGYnq_SuD8',
   },
 
   'Dumbbell reverse lunge to curl to press': {
@@ -763,6 +477,7 @@ const EXERCISES = {
       'Three movements chained together \u2014 your core works throughout',
       'Keep reps controlled, not rushed',
     ],
+    youtube: 'HLGYnq_SuD8',
   },
 
   'Spiderman push-up': {
@@ -777,17 +492,7 @@ const EXERCISES = {
       'Keep your hips level \u2014 resist the urge to rotate toward the driving knee',
       'Go slow and controlled \u2014 this is harder than it looks',
     ],
-    illustration: `<svg viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="100" x2="220" y2="100" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="65" cy="38" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="72" y1="45" x2="75" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="75" y1="55" x2="175" y2="62" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="175" y1="62" x2="200" y2="100" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="175" y1="64" x2="140" y2="52" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M145 52 L135 50" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrSPU)"/>
-      <path d="M65 42 L65 52" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrSPU)"/>
-      <defs><marker id="arrSPU" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'C6vCa3Y-0hw',
   },
 
   'Decline Spiderman push-up': {
@@ -801,6 +506,7 @@ const EXERCISES = {
       'The decline angle increases chest and shoulder demand on top of the core work',
       'Keep your hips from sagging \u2014 the elevated feet make this harder to maintain',
     ],
+    youtube: 'C6vCa3Y-0hw',
   },
 
   'Ball push-up': {
@@ -814,16 +520,7 @@ const EXERCISES = {
       'Your entire core fires to keep you from falling off the ball',
       'If too hard, start with the ball against a wall for partial stability',
     ],
-    illustration: `<svg viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="100" x2="220" y2="100" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="72" cy="72" r="18" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <circle cx="70" cy="38" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="75" y1="46" x2="72" y2="58" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="72" y1="58" x2="180" y2="68" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="180" y1="68" x2="200" y2="100" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M70 42 L70 52" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBPU)"/>
-      <defs><marker id="arrBPU" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'ZFnBwlPCQtY',
   },
 
   'Ball push-up with rotation': {
@@ -837,6 +534,7 @@ const EXERCISES = {
       'The rotation adds an anti-rotation core demand on top of the push-up',
       'Move slowly \u2014 speed is not the goal here',
     ],
+    youtube: 'ZFnBwlPCQtY',
   },
 
   'Ball hamstring curl': {
@@ -850,18 +548,7 @@ const EXERCISES = {
       'Your core and glutes must stay engaged to keep hips from dropping',
       'This is harder than it looks \u2014 slow down if you lose form',
     ],
-    illustration: `<svg viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="100" x2="220" y2="100" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="40" cy="85" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="49" y1="83" x2="75" y2="80" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="75" y1="80" x2="120" y2="55" stroke="#e8e0d4" stroke-width="2.5"/>
-      <circle cx="165" cy="75" r="18" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <line x1="120" y1="55" x2="150" y2="65" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="120" y1="57" x2="140" y2="85" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="140" y1="85" x2="150" y2="72" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M155 62 L145 72" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBHC)"/>
-      <defs><marker id="arrBHC" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'OOUtV11bSa8',
   },
 
   // ──────────────────────────────────────────────
@@ -879,6 +566,7 @@ const EXERCISES = {
       'The therapy ball adds more instability, the foam roller rolls straighter \u2014 both work',
       'Keep your glutes squeezed to protect your lower back',
     ],
+    youtube: 'A3uK5TPzHq8',
   },
 
   'Ball plank rollout': {
@@ -892,17 +580,7 @@ const EXERCISES = {
       'This is an ab wheel replacement \u2014 the ball adds instability',
       'Keep your glutes squeezed to protect your lower back',
     ],
-    illustration: `<svg viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="100" x2="220" y2="100" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="105" cy="62" r="20" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <circle cx="75" cy="42" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="82" y1="48" x2="92" y2="52" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="92" y1="52" x2="160" y2="65" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="160" y1="65" x2="165" y2="100" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="160" y1="65" x2="175" y2="100" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M108 50 L125 48" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBPR)"/>
-      <defs><marker id="arrBPR" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'Gg4o745td04',
   },
 
   'Cable Pallof press with reverse lunge': {
@@ -918,21 +596,7 @@ const EXERCISES = {
       'The lunge makes this a full compound \u2014 legs, core anti-rotation, and balance all at once',
       'The cable pulls you sideways while the lunge challenges your balance \u2014 brace hard',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="15" y="10" width="12" height="125" rx="2" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="27" y1="65" x2="100" y2="65" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="115" cy="35" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="115" y1="45" x2="115" y2="82" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="115" y1="62" x2="165" y2="62" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="82" x2="100" y2="110" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="100" y1="110" x2="98" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="82" x2="150" y2="118" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="150" y1="118" x2="155" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M140 62 L160 62" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrPFL)"/>
-      <path d="M142 100 L152 112" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrPFL)"/>
-      <defs><marker id="arrPFL" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: '4LkeU468Xds',
   },
 
   'Cable Pallof press': {
@@ -947,19 +611,7 @@ const EXERCISES = {
       'Your body should not rotate \u2014 that is the whole point',
       'Brace your core as if someone is about to push you',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="15" y="10" width="12" height="125" rx="2" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="27" y1="65" x2="100" y2="65" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="115" cy="35" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="115" y1="45" x2="115" y2="95" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="115" y1="62" x2="100" y2="65" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="62" x2="165" y2="62" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="115" y1="95" x2="105" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="95" x2="125" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M140 62 L160 62" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrPF)"/>
-      <defs><marker id="arrPF" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: 'SFJprbDnaS0',
   },
 
   'Cable woodchop': {
@@ -974,19 +626,7 @@ const EXERCISES = {
       'The power comes from your core rotation, not your arms',
       'Keep your hips relatively stable \u2014 the rotation is in your torso',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <rect x="15" y="10" width="12" height="125" rx="2" stroke="#4a4238" stroke-width="1.5"/>
-      <line x1="27" y1="30" x2="95" y2="38" stroke="#a89f93" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="115" cy="35" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="115" y1="45" x2="115" y2="95" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="112" y1="50" x2="95" y2="38" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="95" y1="38" x2="155" y2="110" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <line x1="115" y1="95" x2="105" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="115" y1="95" x2="125" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <path d="M135 82 L150 102" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrCW)"/>
-      <defs><marker id="arrCW" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: '0VWnOjUO7ks',
   },
 
   'Side plank': {
@@ -999,15 +639,7 @@ const EXERCISES = {
     tips: [
       'Keep your hips from sagging or piking',
     ],
-    illustration: `<svg viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="100" x2="220" y2="100" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="70" cy="28" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="75" y1="36" x2="85" y2="55" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="85" y1="55" x2="85" y2="100" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="85" y1="55" x2="155" y2="65" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="155" y1="65" x2="195" y2="100" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="80" y1="50" x2="190" y2="72" stroke="#d4a04a" stroke-width="1" stroke-dasharray="6 4"/>
-    </svg>`,
+    youtube: 'YlF9mvIOo8I',
   },
 
   'Side plank on ball': {
@@ -1020,6 +652,7 @@ const EXERCISES = {
       'The unstable ball makes this dramatically harder for your obliques',
       'Start with shorter holds and build up',
     ],
+    youtube: '2iU6Ry89evI',
   },
 
   'Ball Russian twist': {
@@ -1033,18 +666,7 @@ const EXERCISES = {
       'Keep your chest tall \u2014 the rotation comes from your obliques, not rounding forward',
       'For more challenge, lift your feet off the floor',
     ],
-    illustration: `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="105" x2="220" y2="105" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="120" cy="40" r="9" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="120" y1="49" x2="120" y2="82" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="120" y1="82" x2="100" y2="105" stroke="#e8e0d4" stroke-width="2"/>
-      <circle cx="95" cy="62" r="12" stroke="#6a9a5a" stroke-width="1.5" fill="rgba(106,154,90,0.15)"/>
-      <line x1="115" y1="58" x2="98" y2="58" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="98" y1="58" x2="145" y2="62" stroke="#a89f93" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M85 55 L75 50" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBRT)"/>
-      <path d="M138 62 L148 65" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrBRT)"/>
-      <defs><marker id="arrBRT" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: '9V9csctSKj0',
   },
 
   'Ball pike': {
@@ -1058,6 +680,7 @@ const EXERCISES = {
       'Keep your legs as straight as possible during the pike',
       'This is an advanced core exercise \u2014 start with small range of motion',
     ],
+    youtube: 'vo3csqN6rpo',
   },
 
   'Ball jackknife': {
@@ -1071,6 +694,7 @@ const EXERCISES = {
       'Easier than a ball pike but still very effective for lower abs',
       'Keep your shoulders directly over your hands',
     ],
+    youtube: 'h3fYOyVj1DM',
   },
 
   'Suitcase carry': {
@@ -1083,19 +707,7 @@ const EXERCISES = {
       'Do not lean to the loaded side \u2014 stay perfectly upright',
       'This is an anti-lateral-flexion core exercise',
     ],
-    illustration: `<svg viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="135" x2="220" y2="135" stroke="#4a4238" stroke-width="1.5"/>
-      <circle cx="120" cy="22" r="10" stroke="#d4a04a" stroke-width="2"/>
-      <line x1="120" y1="32" x2="120" y2="82" stroke="#e8e0d4" stroke-width="2.5"/>
-      <line x1="116" y1="45" x2="105" y2="78" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="124" y1="45" x2="138" y2="78" stroke="#e8e0d4" stroke-width="2"/>
-      <rect x="134" y="78" width="8" height="14" rx="2" stroke="#a89f93" stroke-width="1.5" fill="#3a332b"/>
-      <line x1="120" y1="82" x2="108" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="120" y1="82" x2="132" y2="135" stroke="#e8e0d4" stroke-width="2"/>
-      <line x1="120" y1="10" x2="120" y2="135" stroke="#d4a04a" stroke-width="1" stroke-dasharray="6 4" opacity="0.4"/>
-      <path d="M155 120 L175 120" stroke="#d4a04a" stroke-width="1.5" marker-end="url(#arrSC)"/>
-      <defs><marker id="arrSC" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#d4a04a"/></marker></defs>
-    </svg>`,
+    youtube: '2BKmOGjE-d0',
   },
 
 };
